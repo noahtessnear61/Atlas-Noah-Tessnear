@@ -70,9 +70,13 @@ namespace TaskManager1.Controllers
 
 
         [HttpGet]
-        [Authorize(Roles = "Admin,Manager")]
         public IActionResult Edit(int id)
         {
+            if (!User.IsInRole("Manager") && !User.IsInRole("Admin"))
+            {
+                TempData["ErrorMessage"] = "You do not have permission to edit tasks.";
+                return RedirectToAction(nameof(Index));
+            }
             var task = _context.Tasks.Find(id);
             if (task == null)
             {
@@ -84,9 +88,13 @@ namespace TaskManager1.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Admin,Manager")]
         public IActionResult Edit(TaskModel task)
         {
+            if (!User.IsInRole("Manager") && !User.IsInRole("Admin"))   
+            {
+                TempData["ErrorMessage"] = "You do not have permission to edit tasks.";
+                return RedirectToAction(nameof(Index));
+            }
             if (task != null && ModelState.IsValid)
             {
                 _context.Tasks.Update(task);
@@ -94,10 +102,10 @@ namespace TaskManager1.Controllers
 
                 TempData["SuccessMessage"] = "Your task was updated!";
 
-                return RedirectToAction("Index");
+               
             }
 
-            return View(task);
+            return RedirectToAction(nameof(Index));
         }
 
 
