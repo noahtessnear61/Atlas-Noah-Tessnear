@@ -1,33 +1,39 @@
-﻿@using TaskManager1.Models;
-@model IEnumerable<TaskModel>
-    
+﻿@model IEnumerable<TaskModel>
 
+@{
+    ViewData["Title"] = "Inventory";
+}
 
+<div class="text-center mb-4">
+    <h2 class="mb-1">Warehouse Inventory</h2>
+    <p class="text-muted mb-0">Master list of stored SKUs and assigned location bins</p>
+</div>
 
-<div class="container mt-4 text-center">
+<div class="data-card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle text-center mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>SKUs</th>
+                    <th>Bin</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.SKUs</td>
+                        <td><span class="badge rounded-pill text-bg-primary">Bin @item.Bin</span></td>
+                    </tr>
+                }
 
-    <h1 class="mb-3">Warehouse Inventory</h1>
-    <p class="text-red">Master list of stored SKUs and assigned location bins</p>
-
-    <table class="table table-hover table-bordered mt-4">
-        <thead class="table-dark">
-            <tr>
-                <th>SKUs</th>
-                <th>Bin</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var task in Model)
-            {
-
-             <tr>
-                <td>@task.SKUs</td>
-                <td>@task.Bin</td>
-
-            </tr>
-
-            }
-
-        </tbody>
-    </table>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="2" class="text-muted py-5">No inventory yet.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
 </div>

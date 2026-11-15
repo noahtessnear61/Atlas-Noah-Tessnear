@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using TaskManager1.Data;
 
+
 namespace TaskManager1
 {
     public class Program
@@ -10,10 +11,11 @@ namespace TaskManager1
         {
             var builder = WebApplication.CreateBuilder(args);
 
-        
+
 
 
             // Add services to the container.
+
             var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
             builder.Services.AddDbContext<ApplicationDbContext>(options =>
                 options.UseSqlServer(
@@ -24,10 +26,19 @@ namespace TaskManager1
 
             builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
-            builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
+            builder.Services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = false)
                 .AddRoles<IdentityRole>()
                 .AddEntityFrameworkStores<ApplicationDbContext>();
-             
+
+            builder.Services.ConfigureApplicationCookie(options =>
+            {
+               
+                options.LogoutPath = "/Login/Logout";
+                options.AccessDeniedPath = "/Home/Index";
+            });
+
+            builder.Services.AddRazorPages();
+
             builder.Services.AddControllersWithViews();
 
             var app = builder.Build();

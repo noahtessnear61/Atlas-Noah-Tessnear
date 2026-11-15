@@ -2,15 +2,43 @@
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4" style="font-weight: 300; font-size: 2.4rem;">Welcome to Atlas</h1>
-    <h2 class="display-4" style="font-weight: 600; font-size: 3.8rem; color: #ffffff;">Task Manager and Reconciliation Engine</h2>
+<div class="home-wrapper">
+    <div class="home-bubble text-center">
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <h1 class="hero-welcome text-break">Welcome to Atlas, @User.Identity.Name.Split('@')[0]</h1>
+        }
+        else
+        {
+            <h1 class="hero-welcome">Welcome to Atlas</h1>
+        }
+        <div class="calander">
+            <p class="text-muted mb-4">@DateTime.Now.ToString("dddd, MMM d, yyyy")
+                    <i class="bi bi-calendar3"></i>
+             </p>
+        
+        </div>
+    
 
-    <span class="display-4" style="text-decoration: underline; color: #78a9ff; font-weight: 600; font-size: 1.8rem;">Click Task Dashboard or the Atlas logo below to get started!</span>
- 
+        <h2 class="hero-title">Task Manager and Reconciliation Engine</h2>
 
+        <p class="hero-tagline">
+            Persistent offline databasing because our business is keeping yours afloat.
+        </p>
 
-    <a asp-controller="Tasks" asp-action="Index">
-    <img src="/Images/AtlasIcon_20260807010215115.png" alt="Atlas icon with transparent back" class="img-fluid" />
-</a>
+        @if (User.Identity?.IsAuthenticated != true)
+        {
+            <a class="btn btn-primary btn-lg rounded-pill px-4 mt-3"
+               asp-area="Identity" asp-page="/Account/Login">
+                <i class="bi bi-box-arrow-in-right me-1"></i> Sign in
+            </a>
+        }
+        else
+        {
+            <a class="btn btn-primary btn-lg rounded-pill px-4 mt-3"
+               asp-controller="Tasks" asp-action="Index">
+                <i class="bi bi-check2-square me-1"></i> Go to Task Dashboard
+            </a>
+        }
+    </div>
 </div>

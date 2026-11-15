@@ -1,0 +1,74 @@
+@page
+@model LoginModel
+
+
+@{
+    ViewData["Title"] = "Sign in";
+}
+
+<div class="form-card-wrapper">
+    <div class="form-card">
+        <div class="text-center mb-4">
+            <img src="~/Images/AtlasIcon_20260807010215115.png" alt="Atlas" height="48" class="mb-2" />
+            <h2 class="mb-1">Welcome back</h2>
+            <p class="text-muted mb-0">Sign in to your Atlas account</p>
+        </div>
+
+        <form id="account" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+
+            <div class="mb-3">
+                <label asp-for="Input.Email" class="form-label"></label>
+                <input asp-for="Input.Email" class="form-control" autocomplete="username"
+                       aria-required="true" placeholder="name@example.com" />
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.Password" class="form-label"></label>
+                <input asp-for="Input.Password" class="form-control" autocomplete="current-password"
+                       aria-required="true" placeholder="Password" />
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+
+            <div class="form-check mb-4">
+                <input class="form-check-input" asp-for="Input.RememberMe" />
+                <label asp-for="Input.RememberMe" class="form-check-label">Remember me</label>
+            </div>
+
+            <button id="login-submit" type="submit" class="btn btn-primary btn-lg w-100 rounded-pill">
+                <i class="bi bi-box-arrow-in-right me-1"></i> Sign in
+            </button>
+
+            <div class="login-links text-center mt-4">
+                <a id="forgot-password" asp-page="./ForgotPassword">Forgot your password?</a>
+                <span class="mx-1">·</span>
+                <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Register</a>
+                <div class="mt-2">
+                    <a id="resend-confirmation" asp-page="./ResendEmailConfirmation">Resend email confirmation</a>
+                </div>
+            </div>
+        </form>
+
+        @if ((Model.ExternalLogins?.Count ?? 0) > 0)
+        {
+            <hr class="my-4" />
+            <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                <div class="d-grid gap-2">
+                    @foreach (var provider in Model.ExternalLogins!)
+                    {
+                        <button type="submit" class="btn btn-outline-secondary rounded-pill"
+                                name="provider" value="@provider.Name"
+                                title="Log in using your @provider.DisplayName account">
+                            Continue with @provider.DisplayName
+                        </button>
+                    }
+                </div>
+            </form>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

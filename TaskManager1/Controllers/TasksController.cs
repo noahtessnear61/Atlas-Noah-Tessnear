@@ -41,6 +41,7 @@ namespace TaskManager1.Controllers
 
 
 
+
         [HttpGet]
         public IActionResult Create()
         {
@@ -95,16 +96,11 @@ namespace TaskManager1.Controllers
                 TempData["ErrorMessage"] = "You do not have permission to edit tasks.";
                 return RedirectToAction(nameof(Index));
             }
-            if (task != null && ModelState.IsValid)
-            {
-                _context.Tasks.Update(task);
-                _context.SaveChanges();
+            if (!ModelState.IsValid) return View(task);
 
-                TempData["SuccessMessage"] = "Your task was updated!";
-
-               
-            }
-
+            _context.Tasks.Update(task);
+            _context.SaveChanges();
+            TempData["SuccessMessage"] = "Your task was updated!";
             return RedirectToAction(nameof(Index));
         }
 
@@ -137,6 +133,7 @@ namespace TaskManager1.Controllers
 
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult CompleteTask(int id)
         {
             var task = _context.Tasks.Find(id);

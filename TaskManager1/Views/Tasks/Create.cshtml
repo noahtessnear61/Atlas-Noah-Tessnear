@@ -1,46 +1,53 @@
 ﻿@model TaskManager1.Models.TaskModel
 
-<h1>Create Task</h1>
+@{
+    ViewData["Title"] = "Create Task";
+}
 
+<div class="form-card-wrapper">
+    <div class="form-card">
+        <h2 class="text-center mb-4">Create Task</h2>
 
+        <form asp-controller="Tasks" asp-action="Create" method="post">
+            <div class="mb-3">
+                <label asp-for="SKUs" class="form-label">SKUs</label>
+                <input asp-for="SKUs" class="form-control" />
+                <span asp-validation-for="SKUs" class="text-danger"></span>
+            </div>
 
+            <div class="mb-3">
+                <label asp-for="EmployeeAssigned" class="form-label"></label>
+                <input asp-for="EmployeeAssigned" class="form-control" />
+                <span asp-validation-for="EmployeeAssigned" class="text-danger"></span>
+            </div>
 
-<form asp-controller="Tasks" asp-action="Create" method="post">
-    @Html.AntiForgeryToken()
-<div class="vstack gap-4 col-md-5 mx-auto">
-    <div>
-        <label asp-for="SKUs">SKUs</label>
-        <input asp-for="SKUs" class="form-control" />
-        <span asp-validation-for="SKUs" class="text-danger"></span>
-    </div>
+            <div class="mb-3">
+                <label asp-for="Bin" class="form-label"></label>
+                <select asp-for="Bin" class="form-select">
+                    <option value="" disabled selected>Choose bin number...</option>
+                    <option value="1">One</option>
+                    <option value="2">Two</option>
+                    <option value="3">Three</option>
+                </select>
+                <span asp-validation-for="Bin" class="text-danger"></span>
+            </div>
 
-    <div>
-        <label asp-for="EmployeeAssigned"></label>
-        <input asp-for="EmployeeAssigned" class="form-control" />
-        <span asp-validation-for="EmployeeAssigned" class="text-danger"></span>
-    </div>
+            <div class="form-check mb-4">
+                <input asp-for="Status" type="checkbox" class="form-check-input" />
+                <label asp-for="Status" class="form-check-label">Needs reconciliation</label>
+                <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
 
-    <div>
-        <label asp-for="Bin"></label>
-        <select asp-for="Bin" class="form-select">
-            <option value="" disabled selected>Choose bin number...</option>
-            <option value="1">One</option>
-            <option value="2">Two</option>
-            <option value="3">Three</option>
-        </select>
-        <span asp-validation-for="Bin" class="text-danger"></span>
-    </div>
-
-    <div class="form-check mb-3">
-        <label asp-for="Status" class="form-check-label">Needs reconciliation</label>
-        <input asp-for="Status" type="checkbox" class="form-check-input" />
-        
-        <span asp-validation-for="Status" class="text-danger"></span>
-    </div>
-
-    <div class="vstack gap-4 col-md-5 mx-auto">
-        <button type="submit" class="btn btn-secondary">Submit</button>
-        <a style="color: #8A929F;" asp-action="Index" class="btn btn-secondary">Cancel</a>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary rounded-pill flex-grow-1">
+                    <i class="bi bi-check-lg me-1"></i> Submit
+                </button>
+                <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4">Cancel</a>
+            </div>
+        </form>
     </div>
 </div>
-</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
