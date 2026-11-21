@@ -9,12 +9,12 @@
 <div class="form-card-wrapper">
     <div class="form-card">
         <div class="text-center mb-4">
-            <img src="~/Images/AtlasIcon_20260807010215115.png" alt="Atlas" height="48" class="mb-2" />
+            <img src="~/Images/AtlasIcon96.png" alt="Atlas" height="48" class="mb-2" />
             <h2 class="mb-1">Welcome back</h2>
             <p class="text-muted mb-0">Sign in to your Atlas account</p>
         </div>
 
-        <form id="account" method="post">
+        <form id="account" method="post" asp-route-returnUrl="@Model.ReturnUrl">
             <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
 
             <div class="mb-3">
