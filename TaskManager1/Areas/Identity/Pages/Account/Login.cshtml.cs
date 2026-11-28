@@ -26,6 +26,17 @@ public class LoginModel : PageModel
         _logger = logger;
     }
 
+    private string SafeReturnUrl(string? returnUrl)
+    {
+        if (string.IsNullOrEmpty(returnUrl)
+            || !Url.IsLocalUrl(returnUrl)
+            || returnUrl.Contains("Logout", StringComparison.OrdinalIgnoreCase))
+        {
+            return Url.Content("~/");
+        }
+        return returnUrl;
+    }
+
     [BindProperty]
     public InputModel Input { get; set; } = default!;
 
@@ -57,7 +68,7 @@ public class LoginModel : PageModel
             ModelState.AddModelError(string.Empty, ErrorMessage);
         }
 
-        returnUrl ??= Url.Content("~/");
+        returnUrl = SafeReturnUrl(returnUrl);
 
         // Clear the existing external cookie to ensure a clean login process
         await HttpContext.SignOutAsync(IdentityConstants.ExternalScheme);
@@ -69,7 +80,7 @@ public class LoginModel : PageModel
 
     public async Task<IActionResult> OnPostAsync(string? returnUrl = null)
     {
-        returnUrl ??= Url.Content("~/");
+        returnUrl = SafeReturnUrl(returnUrl);
 
         ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
 

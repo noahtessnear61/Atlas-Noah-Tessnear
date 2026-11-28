@@ -2,7 +2,6 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using TaskManager1.Data;
 
-
 namespace TaskManager1
 {
     public class Program
@@ -11,39 +10,49 @@ namespace TaskManager1
         {
             var builder = WebApplication.CreateBuilder(args);
 
+            // ---- Services (everything on builder.Services goes BEFORE Build) ----
+            var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+                ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 
-
-
-            // Add services to the container.
-
-            var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
             builder.Services.AddDbContext<ApplicationDbContext>(options =>
-                options.UseSqlServer(
-                    builder.Configuration.GetConnectionString("DefaultConnection"),
-                    sqlOptions => sqlOptions.EnableRetryOnFailure()
-                ));
-
+                options.UseSqlServer(connectionString, sqlOptions => sqlOptions.EnableRetryOnFailure()));
 
             builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
-            builder.Services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = false)
+            builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
+                    options.SignIn.RequireConfirmedAccount = false)
                 .AddRoles<IdentityRole>()
                 .AddEntityFrameworkStores<ApplicationDbContext>();
 
             builder.Services.ConfigureApplicationCookie(options =>
             {
-               
-                options.LogoutPath = "/Login/Logout";
-                options.AccessDeniedPath = "/Home/Index";
+                options.AccessDeniedPath = "/Home/AccessDenied";
             });
 
             builder.Services.AddRazorPages();
-
             builder.Services.AddControllersWithViews();
 
             var app = builder.Build();
 
-            // Configure the HTTP request pipeline.
+            // ---- Startup tasks ----
+            using (var scope = app.Services.CreateScope())
+            {
+                var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
+                try
+                {
+                    var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+                    if (dbContext.Database.IsRelational())
+                    {
+                        dbContext.Database.Migrate();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    logger.LogError(ex, "Database migration failed at startup.");
+                }
+            }
+
+            // ---- Pipeline ----
             if (app.Environment.IsDevelopment())
             {
                 app.UseMigrationsEndPoint();
@@ -51,9 +60,10 @@ namespace TaskManager1
             else
             {
                 app.UseExceptionHandler("/Home/Error");
-                // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
                 app.UseHsts();
             }
+
+            app.UseStatusCodePagesWithReExecute("/Home/StatusCode", "?code={0}");
 
             app.UseHttpsRedirection();
             app.UseRouting();

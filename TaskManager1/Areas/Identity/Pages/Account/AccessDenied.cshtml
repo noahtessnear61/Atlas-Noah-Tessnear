@@ -1,10 +1,11 @@
 @page
 @model AccessDeniedModel
-@{
-    ViewData["Title"] = "Access denied";
-}
-
-<header>
-    <h1 class="text-danger">@ViewData["Title"]</h1>
-    <p class="text-danger">You do not have access to this resource.</p>
-</header>
+@{ ViewData["Title"] = "Access denied"; }
+<div class="form-card-wrapper">
+    <div class="form-card text-center">
+        <i class="bi bi-shield-lock fs-1 text-primary"></i>
+        <h2 class="mt-2">Access denied</h2>
+        <p class="text-muted">You don't have permission to do that. Ask an administrator if you need access.</p>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-primary rounded-pill px-4">Back to home</a>
+    </div>
+</div>
