@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Build.Framework;
 using System.Diagnostics;
+using Microsoft.AspNetCore.Diagnostics;
 using TaskManager1.Models;
 
 namespace TaskManager1.Controllers
@@ -14,6 +15,8 @@ namespace TaskManager1.Controllers
         {
             _logger = logger;
         }
+     
+
 
         [AllowAnonymous]
         [Route("Home/StatusCode")]
@@ -43,8 +46,28 @@ namespace TaskManager1.Controllers
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {
-            return View();
+            var requestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier;
+
+            var feature = HttpContext.Features.Get<IExceptionHandlerPathFeature>();
+            if (feature?.Error != null)
+            {
+                _logger.LogError(feature.Error,
+                    "Unhandled exception on {Path}. RequestId: {RequestId}, User: {User}",
+                    feature.Path, requestId, User.Identity?.Name ?? "anonymous");
+            }
+            else
+            {
+                _logger.LogError("Error page reached without exception details. RequestId: {RequestId}", requestId);
+            }
+
+            return View(new ErrorViewModel { RequestId = requestId });
         }
+        [AllowAnonymous]
+        public IActionResult Crash()
+        {
+            throw new Exception("Test exception for error page");
+        }
+
 
         [AllowAnonymous]
         public IActionResult Index()
