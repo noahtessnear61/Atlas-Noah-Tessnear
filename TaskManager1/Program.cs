@@ -57,11 +57,10 @@ namespace TaskManager1
             {
                 app.UseMigrationsEndPoint();
             }
-            else
-            {
-                app.UseExceptionHandler("/Home/Error");
-                app.UseHsts();
-            }
+
+
+
+
 
             app.UseStatusCodePagesWithReExecute("/Home/StatusCode", "?code={0}");
 

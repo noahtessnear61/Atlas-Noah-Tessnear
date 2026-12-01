@@ -1,9 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Build.Framework;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.FlowAnalysis;
 using TaskManager1.Data;
 using TaskManager1.Models;
-using Microsoft.AspNetCore.Authorization;
 
 
 namespace TaskManager1.Controllers
@@ -32,6 +33,8 @@ namespace TaskManager1.Controllers
 
         public IActionResult Index()
         {
+
+          
             var tasks = _context.Tasks.ToList();
 
 
@@ -63,6 +66,19 @@ namespace TaskManager1.Controllers
 
 
                 return RedirectToAction("Index");
+            }
+
+            var duplicate = _context.Tasks.Any(t =>
+            t.SKUs == task.SKUs &&
+            t.EmployeeAssigned == task.EmployeeAssigned &&
+            t.Bin == task.Bin &&
+            t.Status == task.Status);
+
+            if (duplicate)
+            {
+                TempData["ErrorMessage"] = $"Duplicate task submission blocked for {User}, SKU {task.SKUs}.";
+                
+                return View(task);
             }
 
             return View(task);

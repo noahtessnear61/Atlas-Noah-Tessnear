@@ -21,5 +21,7 @@ namespace TaskManager1.Models
         public int Bin { get; set; }
 
         public bool Status { get; set; }
+
+        //public string Priority { get; set; } = "Medium";
     }
 }   

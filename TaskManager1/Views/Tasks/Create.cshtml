@@ -50,4 +50,13 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        const form = document.getElementById("createForm");
+        form.addEventListener("submit", () => {
+            if (!form.checkValidity()) return;
+            const btn = document.getElementById("submitBtn");
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Saving...';
+        });
+    </script>
 }
