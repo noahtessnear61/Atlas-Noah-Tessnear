@@ -28,19 +28,19 @@
             </li>
             <li class="nav-item">
                 <a class="nav-link @(current == "Home" ? "active" : "")"
-                   asp-controller="Home" asp-action="Index">
+                   asp-controller="Home" asp-action="Index" title="Home" aria-label="Home">
                     <i class="bi bi-house-door me-1"></i> Home
                 </a>
             </li>
             <li class="nav-item">
                 <a class="nav-link @(current == "Inventory" ? "active" : "")"
-                   asp-controller="Inventory" asp-action="Index">
+                   asp-controller="Inventory" asp-action="Index" title="Inventory" aria-label="Inventory">
                     <i class="bi bi-box-seam me-1"></i> Inventory
                 </a>
             </li>
             <li class="nav-item">
                 <a class="nav-link @(current == "Tasks" ? "active" : "")"
-                   asp-controller="Tasks" asp-action="Index">
+                   asp-controller="Tasks" asp-action="Index" title="Tasks" aria-label="Tasks">
                     <i class="bi bi-check2-square me-1"></i> Task Dashboard
                 </a>
             </li>

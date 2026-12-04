@@ -53,6 +53,7 @@ html, body {
 
 body {
     padding-top: 5rem;
+    background-color: transparent !important;
 }
 
 .container {
@@ -73,6 +74,7 @@ body {
 
 
 .pill-nav-wrapper {
+ 
     position: fixed;
     top: 1rem;
     left: 0;
@@ -84,6 +86,7 @@ body {
 }
 
 .pill-nav {
+  
     pointer-events: auto;
     display: flex;
     align-items: center;
@@ -349,3 +352,47 @@ footer a:hover {
         text-decoration: underline;
     }
 
+
+.pill-nav-wrapper {
+    padding: 0 0.5rem;
+}
+
+.pill-nav {
+    max-width: 100%;
+}
+
+@media (max-width: 576px) {
+    .pill-nav {
+        gap: 0.25rem;
+        padding: 0.25rem;
+    }
+
+        .pill-nav .nav {
+            flex-wrap: nowrap;
+        }
+
+        .pill-nav .nav-link {
+            padding: 0.5rem 0.7rem;
+            font-size: 0;
+        }
+
+            .pill-nav .nav-link i {
+                font-size: 1.15rem;
+                margin: 0 !important;
+            }
+
+        .pill-nav .badge,
+        .pill-nav .text-white-50 {
+            display: none;
+        }
+}
+
+
+html, body {
+    min-height: 100%;
+}
+
+footer {
+    margin-top: auto;
+    padding-top: 1.5rem;
+}
