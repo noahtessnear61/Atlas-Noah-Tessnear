@@ -1,6 +1,55 @@
-User guide:
-1. Download and unzip
-3. Open server manager or other database and connect to Atlas
-3. Launch solution 
+User guide: 
+1. Open the site and click sign in the navbar.
+2. Click register account, enter your email and password.
+3. Click sign in.
+
+Action                     User  Manager  Admin
+View tasks and inventory   Yes   Yes      Yes
+Create a task              Yes   Yes      Yes
+Search tasks               Yes   Yes      Yes
+Mark a task as complete    Yes   Yes      Yes
+Edit a task                Yes   Yes      Yes
+Delete a task              Yes   Yes      Yes
+
+Using the task dashboard:
+Select task dashboard in the navbar. If you are not signed in this will redirect to the sign in screen.
+Each row shows the Task ID, SKU, assigned employee, bin, reconciliation status, and a completion checkbox.
+
+Creating a task:
+1. Click creat a task
+2. Input SKU and employee asssigned 
+3. Choose bin number
+4. Tick reconciliation status
+4. Click submit
+All fields excecpt checkbox required
+
+Search
+Type any information you'd like to search for in the search bar next to the create task feature.
+
+Edit a task (Manager and Admin only)
+Click Edit on a row, update details then click Save Changes.
+
+Complete a task
+Tick the complete checkbox. In 1.0 this deletes the task with no history of it.
+
+Delete a task (Admin only)
+Click Delete and confirm
+
+Inventroy 
+Select inventory to see master list of SKUs and the bins each were assigned 
+
+Messages 
+Green "success" banner means the action was saved
+Red text under a field means that field needs a valid value
+404 "We couldn't find that page" means the link is wrong or that task no longer exists
+"Access denied" means your role does not allow that action
+Any error with a refernce code means an unexpected error occurred and was logged
+
+Send the refernce code to the admin
+
+User troubleshooting
+Cannot sign in: Check email and password. Ask admin for help, no password reset exists in 1.0.
+Edit or delete missing: Your role is the not allowed, ask an admin for access.
+Role changed but nothing is different: Sign out and refersh then sign back in.
 
 
