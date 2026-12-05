@@ -5,5 +5,5 @@ To get started download the solution, uzip it and launch it locally with your ow
 "INSERT INTO AspNetUserRoles (UserId, RoleId)
 SELECT u.Id, r.Id
 FROM AspNetUsers u, AspNetRoles r
-WHERE u.Email = 'their.email@.com' AND r.Name = 'Admin';"
+WHERE u.Email = 'person@example.com' AND r.Name = 'Admin';"
 Replace placeholder information with your own. Statement can be changed from Admin to Manager as well. Default role will be the User.
