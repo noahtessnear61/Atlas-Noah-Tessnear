@@ -1,0 +1,56 @@
+Developer guide:
+
+Technology stack:
+ASP.NET Core MVC with Razor views (C#)
+Entity framework core with SQL Server
+ASP.NET Identity using ApplicationUser class with roles
+Bootstrap 5
+Hosted on Azure app service
+
+Controllers: 
+HomeController, InventoryController, TasksController
+
+Views: 
+Razor views inside /Views/Shared
+
+Areas/Identity:
+Contains the Login, Logout and Register pages
+
+wwwroot/:
+CSS
+
+Program.cs:
+All task implementations
+
+Running locally:
+1. Clone the repo
+2. Confirm appsettings.json points at localdb
+3. Package Manager Console rn Update-Database
+4. Run the project
+
+Assigning roles:
+Run an SQL Query:
+INSERT INTO AspNetUserRoles (UserId, RoleId)
+SELECT u.Id, r.Id
+FROM AspNetUsers u, AspNetRoles r
+WHERE u.Email = 'person@example.com' AND r.Name = 'Admin';
+
+Logging and error handling:
+ILogger<TasksContoller> logs task created, edited, deleted and completed with the Task ID and username
+HomeController.Error logs the unhandled exception with a request ID and shows the user only that refernce ID
+
+Deployment:
+1. Rebuild the solution 
+2. Commit and push to GitHub
+3. Publish from VS using the Azure profile
+4. Confirm the App Service has system-assigned managed identity 
+5. Run a smoke test
+
+Smoke Test:
+1.  The site loads over HTTPS
+2.  Sign in works and the role badge appears
+3.  The task dashboard loads data from Azure SQL
+4.  User, Manager and Admin permissions behave correctly
+5.  Sign out redirects to home
+6.  CSS, icons and images load with no 404s
+7.  A bad URL shows the friendly 404 page
